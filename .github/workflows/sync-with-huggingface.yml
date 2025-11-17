@@ -10,8 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
-      - uses: huggingface/sync-action@v1
+      - name: Sync to Hugging Face Hub
+        uses: nateraw/huggingface-sync-action@v0.0.5
         with:
           hf_token: ${{ secrets.HF_TOKEN }}
-          repo_id: skienbear/daily_sport
+          huggingface_repo_id: skienbear/daily_sport
           repo_type: space
